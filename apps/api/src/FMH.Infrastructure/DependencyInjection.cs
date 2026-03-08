@@ -1,10 +1,16 @@
 using System.Text;
 using FMH.Application.Common.Interfaces;
 using FMH.Domain.Repositories;
+using FMH.Infrastructure.BackgroundJobs;
+using FMH.Infrastructure.Email;
+using FMH.Infrastructure.Events;
 using FMH.Infrastructure.Identity;
 using FMH.Infrastructure.Persistence;
+using FMH.Infrastructure.Persistence.Migrations;
 using FMH.Infrastructure.Persistence.Repositories;
 using FMH.Infrastructure.Services;
+using Hangfire;
+using Hangfire.SqlServer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -56,6 +62,43 @@ public static class DependencyInjection
         // ── Repositories (Dapper) ─────────────────────────────────────
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IContactMessageRepository, ContactMessageRepository>();
+
+        // ── Database Migrator ─────────────────────────────────────────
+        services.AddTransient<DatabaseMigrator>();
+
+        // ── Domain Event Dispatcher ───────────────────────────────────
+        services.AddScoped<IDomainEventDispatcher, DomainEventDispatcher>();
+
+        // ── Email (MailKit) ───────────────────────────────────────────
+        services.Configure<EmailSettings>(
+            configuration.GetSection(EmailSettings.SectionName));
+        services.AddScoped<IEmailService, EmailService>();
+
+        // ── Background Jobs (Hangfire) ────────────────────────────────
+        var connectionString = configuration.GetConnectionString("DefaultConnection")
+            ?? throw new InvalidOperationException("DefaultConnection is not configured.");
+
+        services.AddHangfire(config => config
+            .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
+            .UseSimpleAssemblyNameTypeSerializer()
+            .UseRecommendedSerializerSettings()
+            .UseSqlServerStorage(connectionString, new SqlServerStorageOptions
+            {
+                CommandBatchMaxTimeout = TimeSpan.FromMinutes(5),
+                SlidingInvisibilityTimeout = TimeSpan.FromMinutes(5),
+                QueuePollInterval = TimeSpan.FromSeconds(15),
+                UseRecommendedIsolationLevel = true,
+                DisableGlobalLocks = true,
+                SchemaName = "HangFire",
+                PrepareSchemaIfNecessary = true   // auto-creates Hangfire tables
+            }));
+
+        services.AddHangfireServer(options =>
+        {
+            options.WorkerCount = Environment.ProcessorCount * 2;
+        });
+
+        services.AddSingleton<IBackgroundJobService, HangfireBackgroundJobService>();
 
         return services;
     }

@@ -1,7 +1,9 @@
 using FMH.API.Middleware;
-using FMH.API.Seed;
 using FMH.Application;
 using FMH.Infrastructure;
+using FMH.Infrastructure.BackgroundJobs;
+using FMH.Infrastructure.Persistence.Migrations;
+using Hangfire;
 using Microsoft.OpenApi.Models;
 using Serilog;
 
@@ -29,7 +31,7 @@ builder.Services.AddSwaggerGen(options =>
     {
         Title = "Fr. McLaughlin Hospital API",
         Version = "v1",
-        Description = "RESTful API for FMH Hospital Management System",
+        Description = "RESTful API for the Fr. McLaughlin Hospital Management System",
         Contact = new OpenApiContact
         {
             Name = "FMH Engineering",
@@ -104,7 +106,18 @@ app.UseAuthorization();
 app.MapControllers();
 app.MapHealthChecks("/health");
 
-// ── Database Seeding ──────────────────────────────────────────────────
-await DatabaseSeeder.SeedAsync(app.Services);
+// ── Hangfire Dashboard ────────────────────────────────────────────────
+app.UseHangfireDashboard("/hangfire", new DashboardOptions
+{
+    DashboardTitle = "FMH Background Jobs",
+    Authorization = [new HangfireDashboardAuthFilter(app.Environment.IsDevelopment())]
+});
+
+// ── Database Migration & Seeding ──────────────────────────────────────
+using (var scope = app.Services.CreateScope())
+{
+    var migrator = scope.ServiceProvider.GetRequiredService<DatabaseMigrator>();
+    await migrator.MigrateAsync();
+}
 
 app.Run();

@@ -22,7 +22,7 @@ export const siteConfig = {
   contact: {
     phone: '+1 (555) 000-0000',
     email: 'info@frmclaughlinhospital.org',
-    address: '123 Healthcare Avenue, Medical City, MC 00000',
+    address: 'Shomolu, Lagos, Nigeria',
   },
   social: {
     twitter: '@FrMcLaughlinHospital',

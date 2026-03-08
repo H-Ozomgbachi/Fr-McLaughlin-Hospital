@@ -1,3 +1,4 @@
+using FMH.Application.Common.Interfaces;
 using FMH.Application.Common.Models;
 using FMH.Domain.Entities;
 using FMH.Domain.Repositories;
@@ -9,10 +10,14 @@ public class SubmitContactMessageCommandHandler
     : IRequestHandler<SubmitContactMessageCommand, BaseResponse<Guid>>
 {
     private readonly IContactMessageRepository _repository;
+    private readonly IDomainEventDispatcher _eventDispatcher;
 
-    public SubmitContactMessageCommandHandler(IContactMessageRepository repository)
+    public SubmitContactMessageCommandHandler(
+        IContactMessageRepository repository,
+        IDomainEventDispatcher eventDispatcher)
     {
         _repository = repository;
+        _eventDispatcher = eventDispatcher;
     }
 
     public async Task<BaseResponse<Guid>> Handle(
@@ -27,6 +32,9 @@ public class SubmitContactMessageCommandHandler
             request.Body);
 
         var id = await _repository.CreateAsync(message, cancellationToken);
+
+        // Dispatch domain events (e.g. ContactMessageCreatedEvent) after persistence
+        await _eventDispatcher.DispatchEventsAsync(message, cancellationToken);
 
         return BaseResponse<Guid>.SuccessResult(id, "Your message has been submitted. We will get back to you shortly.");
     }
