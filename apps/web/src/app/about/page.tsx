@@ -10,7 +10,8 @@ export default function AboutPage() {
   return (
     <div className="container-main section-padding">
       <div className="mx-auto max-w-3xl">
-        <h1 className="text-4xl font-bold text-neutral-900">About Fr. McLaughlin Hospital</h1>
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary-600">About Us</p>
+        <h1 className="mt-2 text-4xl font-bold text-neutral-900">About Fr. McLaughlin Hospital</h1>
         <div className="prose-content mt-8">
           <p>
             Fr. McLaughlin Hospital has been serving our community with compassionate,

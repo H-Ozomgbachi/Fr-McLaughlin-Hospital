@@ -11,12 +11,20 @@
     @apply border-border-light;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-white font-sans text-neutral-900 antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-semibold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-primary-500 text-white;
   }
 }
 
@@ -51,5 +59,12 @@
 
   .prose-content li {
     @apply mb-2;
+  }
+}
+
+@layer utilities {
+  /* Smooth focus ring for accessibility */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2;
   }
 }

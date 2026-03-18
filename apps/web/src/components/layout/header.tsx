@@ -33,7 +33,7 @@ export function Header() {
               F
             </div>
             <div className="hidden sm:block">
-              <span className="text-lg font-bold text-neutral-900">{siteConfig.shortName}</span>
+              <span className="text-lg font-bold text-neutral-900">Fr. McLaughlin</span>
               <span className="ml-1 text-sm text-neutral-500">Hospital</span>
             </div>
           </Link>

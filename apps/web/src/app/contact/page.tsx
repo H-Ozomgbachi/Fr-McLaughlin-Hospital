@@ -14,7 +14,8 @@ export default function ContactPage() {
   return (
     <div className="container-main section-padding">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-4xl font-bold text-neutral-900">Contact Us</h1>
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary-600">Get In Touch</p>
+        <h1 className="mt-2 text-4xl font-bold text-neutral-900">Contact Us</h1>
         <p className="mt-4 text-lg text-neutral-600">
           We&apos;re here to help. Reach out to us with any questions or concerns.
         </p>

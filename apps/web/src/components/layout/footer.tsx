@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter } from 'lucide-react';
 
 import { siteConfig } from '@fmh/config';
 
@@ -16,7 +16,7 @@ export function Footer() {
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary-500 text-white font-bold text-lg">
                 F
               </div>
-              <span className="text-lg font-bold text-white">{siteConfig.shortName} Hospital</span>
+              <span className="text-lg font-bold text-white">{siteConfig.name}</span>
             </div>
             <p className="text-sm leading-relaxed text-neutral-400">
               {siteConfig.description}
@@ -73,8 +73,39 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Social links */}
+        <div className="mt-12 flex items-center justify-center gap-4 border-t border-neutral-800 pt-8">
+          <a
+            href={siteConfig.social.facebook}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-neutral-400 transition-colors hover:bg-primary-500 hover:text-white"
+            aria-label="Facebook"
+          >
+            <Facebook className="h-4 w-4" />
+          </a>
+          <a
+            href={`https://twitter.com/${siteConfig.social.twitter}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-neutral-400 transition-colors hover:bg-primary-500 hover:text-white"
+            aria-label="Twitter"
+          >
+            <Twitter className="h-4 w-4" />
+          </a>
+          <a
+            href={siteConfig.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-neutral-400 transition-colors hover:bg-primary-500 hover:text-white"
+            aria-label="LinkedIn"
+          >
+            <Linkedin className="h-4 w-4" />
+          </a>
+        </div>
+
         {/* Bottom */}
-        <div className="mt-12 border-t border-neutral-800 pt-8">
+        <div className="mt-8 border-t border-neutral-800 pt-8">
           <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
             <p className="text-xs text-neutral-500">
               &copy; {currentYear} {siteConfig.name}. All rights reserved.

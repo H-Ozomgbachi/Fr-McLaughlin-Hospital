@@ -53,7 +53,8 @@ export default function ServicesPage() {
   return (
     <div className="container-main section-padding">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-4xl font-bold text-neutral-900">Our Services</h1>
+        <p className="text-sm font-semibold uppercase tracking-wider text-primary-600">What We Offer</p>
+        <h1 className="mt-2 text-4xl font-bold text-neutral-900">Our Services</h1>
         <p className="mt-4 text-lg text-neutral-600">
           We offer a comprehensive range of medical services designed around your needs.
         </p>
@@ -64,9 +65,9 @@ export default function ServicesPage() {
           const Icon = service.icon;
           return (
             <Link key={service.href} href={service.href}>
-              <Card className="group h-full cursor-pointer transition-all hover:border-primary-200 hover:shadow-lg">
+              <Card className="group h-full cursor-pointer transition-all duration-300 hover:border-primary-200 hover:shadow-lg hover:-translate-y-1">
                 <CardHeader>
-                  <div className="mb-3 inline-flex rounded-lg bg-primary-50 p-3 text-primary-600 transition-colors group-hover:bg-primary-100">
+                  <div className="mb-3 inline-flex rounded-lg bg-primary-50 p-3 text-primary-600 transition-colors group-hover:bg-primary-500 group-hover:text-white">
                     <Icon className="h-6 w-6" />
                   </div>
                   <CardTitle>{service.title}</CardTitle>

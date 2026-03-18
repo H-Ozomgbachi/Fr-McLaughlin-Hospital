@@ -6,7 +6,7 @@ export const siteConfig = {
   name: 'Fr. McLaughlin Hospital',
   shortName: 'FMH',
   description:
-    'Fr. McLaughlin Hospital – Providing compassionate, world-class healthcare to our community.',
+    'Fr. McLaughlin Hospital – Providing compassionate, world-class healthcare to our community with over 50 years of trusted service.',
   url: 'https://www.frmclaughlinhospital.org',
   ogImage: '/images/og-default.jpg',
   creator: 'Fr. McLaughlin Hospital',
