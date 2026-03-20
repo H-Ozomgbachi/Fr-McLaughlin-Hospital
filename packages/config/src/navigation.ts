@@ -15,23 +15,16 @@ export const publicNavigation: NavItem[] = [
     label: 'Services',
     href: '/services',
     children: [
+      { label: 'General Medicine', href: '/services/general-medicine' },
+      { label: 'Surgery', href: '/services/surgery' },
+      { label: 'Laboratory Services', href: '/services/laboratory' },
+      { label: 'Ultrasound Scan', href: '/services/ultrasound' },
+      { label: 'Antenatal Services', href: '/services/antenatal' },
       { label: 'Emergency Care', href: '/services/emergency-care' },
-      { label: 'Outpatient Services', href: '/services/outpatient' },
-      { label: 'Surgical Services', href: '/services/surgical' },
-      { label: 'Diagnostic Imaging', href: '/services/imaging' },
-      { label: 'Laboratory', href: '/services/laboratory' },
+      { label: 'ECG', href: '/services/ecg' },
     ],
   },
-  {
-    label: 'About',
-    href: '/about',
-    children: [
-      { label: 'Our Story', href: '/about/our-story' },
-      { label: 'Leadership', href: '/about/leadership' },
-      { label: 'Careers', href: '/about/careers' },
-    ],
-  },
-  { label: 'Patients & Visitors', href: '/patients' },
+  { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ];
 

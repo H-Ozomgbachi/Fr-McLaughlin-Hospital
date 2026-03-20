@@ -1,13 +1,17 @@
 import type { Metadata } from 'next';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import Image from 'next/image';
 
 import { siteConfig } from '@fmh/config';
-import { Card, CardContent, Button, Input, Textarea } from '@fmh/ui';
+import { Card, CardContent } from '@fmh/ui';
+
+import { ContactForm } from './contact-form';
 
 export const metadata: Metadata = {
   title: 'Contact Us',
   description:
-    'Get in touch with Fr. McLaughlin Hospital. Find our address, phone number, email, and hours of operation.',
+    'Contact Fr. McLaughlin Hospital at 6, Efon Alaye Street, Somolu, Lagos. Call +2348188449758. Open 24 hours.',
 };
 
 export default function ContactPage() {
@@ -17,7 +21,7 @@ export default function ContactPage() {
         <p className="text-sm font-semibold uppercase tracking-wider text-primary-600">Get In Touch</p>
         <h1 className="mt-2 text-4xl font-bold text-neutral-900">Contact Us</h1>
         <p className="mt-4 text-lg text-neutral-600">
-          We&apos;re here to help. Reach out to us with any questions or concerns.
+          We&apos;re here to help. Reach out to us with any questions or to schedule a visit.
         </p>
       </div>
 
@@ -28,86 +32,78 @@ export default function ContactPage() {
 
           <div className="space-y-4">
             <Card>
-              <CardContent className="flex items-start gap-4 p-4">
-                <div className="rounded-lg bg-primary-50 p-2.5">
+              <CardContent className="flex items-start gap-4 p-5">
+                <div className="rounded-xl bg-primary-50 p-3">
                   <Phone className="h-5 w-5 text-primary-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-neutral-900">Phone</p>
-                  <p className="text-sm text-neutral-600">{siteConfig.contact.phone}</p>
+                  <p className="font-semibold text-neutral-900">Phone</p>
+                  <a href={`tel:${siteConfig.contact.phone}`} className="text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors">
+                    {siteConfig.contact.phone}
+                  </a>
                 </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardContent className="flex items-start gap-4 p-4">
-                <div className="rounded-lg bg-primary-50 p-2.5">
+              <CardContent className="flex items-start gap-4 p-5">
+                <div className="rounded-xl bg-primary-50 p-3">
                   <Mail className="h-5 w-5 text-primary-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-neutral-900">Email</p>
-                  <p className="text-sm text-neutral-600">{siteConfig.contact.email}</p>
+                  <p className="font-semibold text-neutral-900">Email</p>
+                  <a href={`mailto:${siteConfig.contact.email}`} className="text-sm text-primary-600 hover:text-primary-700 font-medium transition-colors">
+                    {siteConfig.contact.email}
+                  </a>
                 </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardContent className="flex items-start gap-4 p-4">
-                <div className="rounded-lg bg-primary-50 p-2.5">
+              <CardContent className="flex items-start gap-4 p-5">
+                <div className="rounded-xl bg-primary-50 p-3">
                   <MapPin className="h-5 w-5 text-primary-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-neutral-900">Address</p>
+                  <p className="font-semibold text-neutral-900">Address</p>
                   <p className="text-sm text-neutral-600">{siteConfig.contact.address}</p>
                 </div>
               </CardContent>
             </Card>
 
             <Card>
-              <CardContent className="flex items-start gap-4 p-4">
-                <div className="rounded-lg bg-primary-50 p-2.5">
-                  <Clock className="h-5 w-5 text-primary-600" />
+              <CardContent className="flex items-start gap-4 p-5">
+                <div className="rounded-xl bg-green-50 p-3">
+                  <Clock className="h-5 w-5 text-green-600" />
                 </div>
                 <div>
-                  <p className="font-medium text-neutral-900">Hours</p>
-                  <p className="text-sm text-neutral-600">
-                    Emergency Department: 24/7
-                    <br />
-                    Main Reception: Mon–Fri 7 AM – 8 PM
-                    <br />
-                    Weekends & Holidays: 8 AM – 5 PM
+                  <p className="font-semibold text-neutral-900">Hours</p>
+                  <p className="text-sm font-medium text-green-600">
+                    Open 24 Hours, 7 Days a Week
                   </p>
                 </div>
               </CardContent>
             </Card>
           </div>
+
+          {/* Hospital image */}
+          <div className="overflow-hidden rounded-2xl">
+            <Image
+              src="/images/hospital/outside-view.jpeg"
+              alt="Fr. McLaughlin Hospital"
+              width={600}
+              height={300}
+              className="w-full h-48 object-cover"
+              sizes="(max-width: 1024px) 100vw, 50vw"
+              placeholder="blur"
+              blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMGE5N2E3Ii8+PC9zdmc+"
+            />
+          </div>
         </div>
 
         {/* Contact Form */}
         <div>
-          <Card>
-            <CardContent className="p-6">
-              <h2 className="mb-6 text-2xl font-semibold text-neutral-900">Send a Message</h2>
-              <form className="space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <Input label="First Name" placeholder="John" required />
-                  <Input label="Last Name" placeholder="Doe" required />
-                </div>
-                <Input label="Email Address" type="email" placeholder="john@example.com" required />
-                <Input label="Phone Number" type="tel" placeholder="+1 (555) 000-0000" />
-                <Input label="Subject" placeholder="General Inquiry" required />
-                <Textarea
-                  label="Message"
-                  placeholder="How can we help you?"
-                  rows={5}
-                  required
-                />
-                <Button type="submit" variant="primary" className="w-full">
-                  Send Message
-                </Button>
-              </form>
-            </CardContent>
-          </Card>
+          <ContactForm />
         </div>
       </div>
     </div>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: siteConfig.keywords,
+  keywords: siteConfig.keywords as unknown as string[],
   authors: [{ name: siteConfig.creator }],
   creator: siteConfig.creator,
   openGraph: {
@@ -63,6 +63,7 @@ export const viewport: Viewport = {
   themeColor: '#0097a7',
   width: 'device-width',
   initialScale: 1,
+  maximumScale: 5,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
